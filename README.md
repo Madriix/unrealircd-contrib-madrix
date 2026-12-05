@@ -119,5 +119,5 @@ Any other method can be called with `$arpc->run('method.name', ...$params)`.
 
 ## Anope French translation
 
-[`anope-translations/anope.fr_FR.po`](anope-translations/anope 2.1.28/anope.fr_FR.po) is a French (`fr_FR`) translation of Anope's language strings. Copy it into Anope's `language/` directory and rebuild Anope to use it.
+[`anope-translations/anope 2.1.28/anope.fr_FR.po`](anope-translations/anope 2.1.28/anope.fr_FR.po) is a French (`fr_FR`) translation of Anope's language strings. Copy it into Anope's `language/` directory and rebuild Anope to use it.
 
