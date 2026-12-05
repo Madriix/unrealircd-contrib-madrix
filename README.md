@@ -8,8 +8,8 @@ Contributions for the [UnrealIRCd](https://www.unrealircd.org/) ecosystem: plugi
 |---|---|
 | [`unrealircd-webpanel-plugins/anope_rpc`](unrealircd-webpanel-plugins/anope_rpc) | Web Panel plugin that adds a full **Anope** section (dashboard, users, channels, accounts, servers, tools) over Anope's JSON-RPC interface |
 | [`unrealircd-webpanel-plugins/IPCloneDetectorAndASNAnalyzer`](unrealircd-webpanel-plugins/IPCloneDetectorAndASNAnalyzer) | Web Panel plugin showing statistics on ASNs, countries, IP versions and clones |
-| [`anope-2.1.8/docs/RPC/jsonrpc.php`](anope-2.1.8/docs/RPC/jsonrpc.php) | `AnopeRPC`: a small PHP client for Anope's JSON-RPC interface |
-| [`anope-translations/anope.fr_FR.po`](anope-translations/anope.fr_FR.po) | French translation for Anope 2.1.8 |
+| [`anope-2.1.28/docs/RPC/jsonrpc.php`](anope-2.1.8/docs/RPC/jsonrpc.php) | `AnopeRPC`: a small PHP client for Anope's JSON-RPC interface |
+| [`anope-translations/anope-2.1.28/anope.fr_FR.po`](anope-translations/anope-2.1.28/anope.fr_FR.po) | French translation for Anope 2.1.28 |
 
 ---
 
@@ -119,5 +119,5 @@ Any other method can be called with `$arpc->run('method.name', ...$params)`.
 
 ## Anope French translation
 
-[`anope-translations/anope 2.1.28/anope.fr_FR.po`](anope-translations/anope 2.1.28/anope.fr_FR.po) is a French (`fr_FR`) translation of Anope's language strings. Copy it into Anope's `language/` directory and rebuild Anope to use it.
+[`anope-translations/anope-2.1.28/anope.fr_FR.po`](anope-translations/anope-2.1.28/anope.fr_FR.po) is a French (`fr_FR`) translation of Anope's language strings. Copy it into Anope's `language/` directory and rebuild Anope to use it.
 
