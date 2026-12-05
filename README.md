@@ -94,7 +94,7 @@ Then enable `IPCloneDetectorAndASNAnalyzer` in **Settings → Plugins**.
 
 ## AnopeRPC PHP client
 
-[`anope-2.1.8/docs/RPC/jsonrpc.php`](anope-2.1.28/docs/RPC/jsonrpc.php) provides the `AnopeRPC` class, a JSON-RPC 2.0 client over cURL with optional bearer token.
+[`anope-2.1.28/docs/RPC/jsonrpc.php`](anope-2.1.28/docs/RPC/jsonrpc.php) provides the `AnopeRPC` class, a JSON-RPC 2.0 client over cURL with optional bearer token.
 
 ```php
 require 'jsonrpc.php';
@@ -119,5 +119,5 @@ Any other method can be called with `$arpc->run('method.name', ...$params)`.
 
 ## Anope French translation
 
-[`anope-translations/anope 2.1.28/anope.fr_FR.po`](anope-translations/anope 2.1.28/anope.fr_FR.po) is a French (`fr_FR`) translation of Anope's language strings. Copy it into Anope's `language/` directory and rebuild Anope to use it.
+[`anope-translations/anope.fr_FR.po`](anope-translations/anope 2.1.28/anope.fr_FR.po) is a French (`fr_FR`) translation of Anope's language strings. Copy it into Anope's `language/` directory and rebuild Anope to use it.
 
