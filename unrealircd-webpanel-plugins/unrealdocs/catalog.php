@@ -1,0 +1,116 @@
+<?php
+/**
+ * Documentation sections shown in the plugin (default labels in English).
+ * Key = wiki page name (the part after /docs/ in the URL), value = default label.
+ * Translations of labels live in assets/i18n.js (labels with no translation fall back to these).
+ */
+return [
+	[
+		"id" => "start", "icon" => "fa-rocket", "title" => "Getting started",
+		"pages" => [
+			"Main_Page" => "Documentation home",
+			"About_UnrealIRCd" => "About UnrealIRCd",
+			"What's_new_in_UnrealIRCd_6" => "What's new in UnrealIRCd 6",
+			"Installing_from_source" => "Install (Linux/BSD/macOS)",
+			"Installing_(Windows)" => "Install (Windows)",
+			"Upgrading" => "Upgrading",
+			"Upgrading_from_5.x" => "Upgrading from 5.x",
+			"UnrealIRCd_files_and_directories" => "Files and directories",
+			"FAQ" => "FAQ",
+		],
+	],
+	[
+		"id" => "config", "icon" => "fa-sliders-h", "title" => "Configuration",
+		"pages" => [
+			"Configuration" => "Configuration overview",
+			"Configuration_file_syntax" => "File syntax",
+			"Me_block" => "me { }",
+			"Admin_block" => "admin { }",
+			"Listen_block" => "listen { }",
+			"Class_block" => "class { }",
+			"Allow_block" => "allow { }",
+			"Oper_block" => "oper { }",
+			"Operclass_block" => "operclass { }",
+			"Operclass_permissions" => "Operclass permissions",
+			"Link_block" => "link { }",
+			"ULines_block" => "ulines { }",
+			"Set_block" => "set { }",
+			"Log_block" => "log { }",
+			"Include_directive" => "include",
+			"Loadmodule_directive" => "loadmodule",
+			"Remote_includes" => "Remote includes",
+			"Sharing_settings_between_servers" => "Sharing config between servers",
+			"Mask_item" => "Mask item",
+			"Authentication_types" => "Authentication types",
+		],
+	],
+	[
+		"id" => "security", "icon" => "fa-shield-alt", "title" => "Security & anti-abuse",
+		"pages" => [
+			"Security" => "Security guide",
+			"SSL/TLS" => "SSL/TLS",
+			"Using_Let's_Encrypt_with_UnrealIRCd" => "Let's Encrypt",
+			"Anti-flood_settings" => "Anti-flood settings",
+			"Spamfilter_block" => "spamfilter { }",
+			"Blacklist_block" => "blacklist { } (DNSBL)",
+			"Ban_user_block" => "ban user { }",
+			"Ban_IP_block" => "ban ip { }",
+			"Ban_nick_block" => "ban nick { }",
+			"Except_ban_block" => "except ban { }",
+			"Except_throttle_block" => "except throttle { }",
+			"Require_authentication_block" => "require authentication { }",
+			"Extended_server_bans" => "Extended server bans",
+			"Soft_ban" => "Soft bans",
+			"Reputation_score" => "Reputation score",
+		],
+	],
+	[
+		"id" => "oper", "icon" => "fa-user-shield", "title" => "IRCOps & commands",
+		"pages" => [
+			"IRCOp_guide" => "IRCOp guide",
+			"User_&_Oper_commands" => "User & oper commands",
+			"User_modes" => "User modes",
+			"Channel_modes" => "Channel modes",
+			"Extended_bans" => "Extended bans (~)",
+			"Snomasks" => "Snomasks",
+			"OperOverride" => "OperOverride",
+			"Special_users" => "Special users",
+			"Rehashing_the_IRCd" => "Rehash",
+			"Distributing_user_load_and_doing_server_maintenance" => "Maintenance & load distribution",
+		],
+	],
+	[
+		"id" => "network", "icon" => "fa-network-wired", "title" => "Network & services",
+		"pages" => [
+			"Tutorial:_Linking_servers" => "Tutorial: linking servers",
+			"Linking_UnrealIRCd_with_anope" => "Linking with Anope",
+			"Services" => "Services",
+			"SASL" => "SASL",
+			"WebSocket_support" => "WebSocket",
+			"WebIRC_block" => "webirc { }",
+			"Proxy_block" => "proxy { }",
+			"Vhost_block" => "vhost { }",
+			"Running_Tor_Onion_service_with_UnrealIRCd" => "Tor onion service",
+			"Modules" => "Modules",
+		],
+	],
+	[
+		"id" => "rpc", "icon" => "fa-plug", "title" => "JSON-RPC & panel",
+		"pages" => [
+			"JSON-RPC" => "JSON-RPC",
+			"UnrealIRCd_webpanel" => "Admin webpanel",
+			"JSON_logging" => "JSON logging",
+			"Log_sources" => "Log sources",
+		],
+	],
+	[
+		"id" => "dev", "icon" => "fa-code", "title" => "Development",
+		"pages" => [
+			"Dev:Module" => "Writing a module",
+			"Dev:Module_API" => "Module API",
+			"Dev:Unreal_Architecture" => "Architecture",
+			"Server_protocol" => "Server protocol",
+			"Contributing" => "Contributing",
+		],
+	],
+];
