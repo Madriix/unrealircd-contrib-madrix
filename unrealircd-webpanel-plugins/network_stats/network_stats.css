@@ -1,0 +1,45 @@
+.ns-kpis { display: flex; flex-wrap: wrap; gap: 10px; }
+.ns-kpi { background: #fff; border: 1px solid #dee2e6; border-radius: 6px; padding: 8px 14px; min-width: 110px; }
+.ns-kpi-v { font-size: 26px; font-weight: 600; line-height: 1.1; }
+.ns-kpi-l { font-size: 12px; color: #555; }
+.ns-kpi-peak .ns-kpi-v { color: #dc3545; }
+
+.ns-legend { margin-left: 12px; font-size: 12px; color: #555; }
+.ns-legend i { display: inline-block; width: 10px; height: 10px; margin: 0 4px 0 10px; vertical-align: middle; }
+
+.ns-chart-box { position: relative; }
+.ns-chart { display: block; }
+.ns-grid { stroke: #e9ecef; stroke-width: 1; }
+.ns-axis { fill: #6c757d; font-size: 11px; }
+.ns-peak { fill: #dc3545; font-size: 11px; font-weight: 600; }
+.ns-cursor { stroke: #adb5bd; stroke-width: 1; stroke-dasharray: 3 3; }
+.ns-tip {
+	position: absolute; z-index: 10; pointer-events: none; background: rgba(33, 37, 41, .92); color: #fff;
+	font-size: 12px; padding: 5px 8px; border-radius: 4px; white-space: nowrap;
+}
+
+.ns-bar { display: flex; align-items: center; font-size: 13px; margin-bottom: 4px; }
+.ns-bar-label { width: 38%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding-right: 8px; }
+.ns-bar-track { flex: 1; background: #f1f3f5; border-radius: 3px; height: 14px; }
+.ns-bar-fill { height: 14px; border-radius: 3px; min-width: 2px; }
+.ns-bar-val { width: 92px; text-align: right; white-space: nowrap; padding-left: 8px; }
+
+.ns-map { position: relative; }
+.ns-map-svg { display: block; background: #f8fbff; border-radius: 6px; }
+.ns-country { stroke: #fff; stroke-width: .5; }
+.ns-country:hover { stroke: #212529; stroke-width: 1; }
+
+.ns-table { font-size: 13px; }
+.ns-table th[data-dir="asc"]::after { content: " ▲"; font-size: 10px; }
+.ns-table th[data-dir="desc"]::after { content: " ▼"; font-size: 10px; }
+.ns-topic { max-width: 320px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #555; }
+
+.ns-archive summary { cursor: pointer; list-style: none; }
+.ns-archive summary::-webkit-details-marker { display: none; }
+.ns-pre { background: #f6f8fa; border: 1px solid #ddd; padding: 6px 8px; font-size: 12px; white-space: pre; overflow-x: auto; margin-bottom: .5rem; }
+
+.ns-tabs { background: #fff; border: 1px solid #dee2e6; border-radius: 8px; padding: 4px; display: inline-flex; flex-wrap: wrap; box-shadow: 0 1px 2px rgba(0,0,0,.05); }
+.ns-tabs .nav-link { font-weight: 600; color: #343a40; padding: 6px 16px; border-radius: 6px; }
+.ns-tabs .nav-link:hover { background: #f1f3f5; }
+.ns-tabs .nav-link.active { background: #0d6efd; color: #fff; }
+.ns-tabs .nav-link i { margin-right: 4px; opacity: .85; }
