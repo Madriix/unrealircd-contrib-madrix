@@ -26,10 +26,10 @@ class network_stats
 			return;
 		/* "Statistics" as a sub-item of "Users" (like "Server Bans" and its sub-items) */
 		$entry = ["script" => "plugins/network_stats/index.php"];
-		if (isset($pages["Users"]["script"]))
-			$pages["Users"] = ["Users" => $pages["Users"], "Statistics" => $entry];
-		else if (isset($pages["Users"]) && is_array($pages["Users"]))
-			$pages["Users"]["Statistics"] = $entry;
+		if (isset($pages["Overview"]["script"]))
+			$pages["Overview"] = ["Overview" => $pages["Overview"], "Statistics" => $entry];
+		else if (isset($pages["Overview"]) && is_array($pages["Overview"]))
+			$pages["Overview"]["Statistics"] = $entry;
 		else
 			$pages["Statistics"] = $entry;
 	}
