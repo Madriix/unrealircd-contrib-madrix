@@ -2,7 +2,7 @@
 /**
   @title IP Clones and ASN Analysis
   @author Madrix
-  @description Adds two new links to the "Tools" tab: "Clones & ASN" and "Security Groups".
+  @description Add two new links to the "Overview" tab: "Clones & ASN" and "Security Groups" under "Tools".
   @contact armyndev@outlook.com
   @version 1.18
   @tested 0.9
@@ -52,7 +52,14 @@ class IPCloneDetectorAndASNAnalyzer
 	{
 		$page_link = "plugins/IPCloneDetectorAndASNAnalyzer/index.php";
 		/* Added as sub-links of the existing "Tools" menu */
-		$pages["Tools"]["Clones & ASN"] = ["script" => $page_link, "no_irc_server_required" => true];
+		if (isset($pages["Overview"]["script"]))
+			$pages["Overview"] = ["Overview" => $pages["Overview"], "Clones & ASN" => ["script" => $page_link, "no_irc_server_required" => true]];
+		else if(isset($pages["Overview"]) && is_array($pages["Overview"]))
+			$pages["Overview"]["Clones & ASN"] = ["script" => $page_link, "no_irc_server_required" => true];
+		else
+			$pages["Overview"]["Clones & ASN"] = ["script" => $page_link, "no_irc_server_required" => true];
+
+
 		$pages["Tools"]["Security groups"] = ["script" => "plugins/IPCloneDetectorAndASNAnalyzer/security_groups.php", "no_irc_server_required" => true];
 	}
 }
