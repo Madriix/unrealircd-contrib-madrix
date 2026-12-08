@@ -1,0 +1,144 @@
+/* ==========================================================
+   Neon Login — Neon Midnight theme for the login page
+   ========================================================== */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+  --nm-bg-0: #07070f;
+  --nm-bg-1: #0d0e1c;
+  --nm-border: rgba(130, 140, 255, .16);
+  --nm-text: #e6e8ff;
+  --nm-cyan: #22e3ff;
+  --nm-violet: #a855f7;
+  --nm-red: #ff4d6d;
+  --nm-input: #0b0c1d;
+}
+
+/* ---------- Background ---------- */
+html { background: var(--nm-bg-0) !important; }
+body {
+  min-height: 100vh; overflow-x: hidden;
+  color: var(--nm-text) !important;
+  font-family: 'Inter', system-ui, sans-serif !important;
+  background:
+    radial-gradient(900px 520px at 15% 10%, rgba(34, 227, 255, .18), transparent 60%),
+    radial-gradient(800px 520px at 90% 90%, rgba(168, 85, 247, .22), transparent 60%),
+    radial-gradient(600px 400px at 70% 20%, rgba(255, 79, 216, .10), transparent 60%),
+    linear-gradient(180deg, var(--nm-bg-1), var(--nm-bg-0)) !important;
+  background-attachment: fixed !important;
+}
+/* subtle grid */
+body::before {
+  content: ""; position: fixed; inset: 0; pointer-events: none; z-index: -1;
+  background-image:
+    linear-gradient(rgba(120, 130, 255, .05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(120, 130, 255, .05) 1px, transparent 1px);
+  background-size: 42px 42px;
+  mask-image: radial-gradient(ellipse at center, #000 30%, transparent 80%);
+}
+
+/* ---------- Layout ---------- */
+section.vh-100 { display: flex; align-items: center; }
+section.vh-100 > #ctr { width: 100%; padding-top: 0 !important; padding-bottom: 0 !important; }
+
+/* ---------- Card ---------- */
+.card {
+  position: relative; overflow: hidden;
+  color: var(--nm-text) !important;
+  background: rgba(14, 15, 32, .72) !important;
+  border: 1px solid rgba(130, 140, 255, .22) !important;
+  border-radius: 22px !important;
+  backdrop-filter: blur(18px) saturate(150%); -webkit-backdrop-filter: blur(18px) saturate(150%);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, .55), 0 0 0 1px rgba(255, 255, 255, .03) inset, 0 0 60px rgba(34, 227, 255, .08) !important;
+  animation: nm-login-in .6s cubic-bezier(.2, .8, .2, 1) both;
+}
+.card::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px;
+  background: linear-gradient(90deg, transparent, var(--nm-cyan), var(--nm-violet), transparent);
+  background-size: 200% 100%; animation: nm-login-sweep 4s linear infinite;
+}
+@keyframes nm-login-in { from { opacity: 0; transform: translateY(14px) scale(.98); } to { opacity: 1; transform: none; } }
+@keyframes nm-login-sweep { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+
+/* ---------- Title + logo ---------- */
+h3.login-h3 {
+  display: flex; flex-direction: column; align-items: center; gap: 14px;
+  margin-bottom: 28px; font-size: 1.45rem !important; font-weight: 700; letter-spacing: -.01em;
+  color: #fff !important;
+}
+.login-img {
+  height: 72px !important; margin: 0 !important; border-radius: 50%;
+  box-shadow: 0 0 0 4px rgba(34, 227, 255, .12), 0 0 28px rgba(34, 227, 255, .45), 0 0 60px rgba(168, 85, 247, .25);
+}
+
+/* ---------- Alert (session timed out, wrong password) ---------- */
+.alert {
+  display: flex; justify-content: space-between; align-items: center; gap: 10px; text-align: left;
+  background: rgba(255, 77, 109, .10) !important; color: #ffc2ce !important;
+  border: 1px solid rgba(255, 77, 109, .35) !important; border-left: 3px solid var(--nm-red) !important;
+  border-radius: 12px !important; font-size: .9rem; padding: 10px 14px;
+}
+.alert .closebtn { order: 2; color: #ffc2ce; cursor: pointer; opacity: .7; }
+.alert .closebtn:hover { opacity: 1; }
+
+/* ---------- Inputs ---------- */
+form#login > .input-group { display: block; }
+#username, #password { flex-wrap: wrap; }
+/* "Username/Password cannot be empty." — below the field, red outline on that field only */
+#login .invalid-feedback {
+  flex-basis: 100%; order: 3; margin-top: 6px; text-align: left;
+  font-size: .82rem !important; color: #ff8fa3;
+}
+#username:has(.invalid-feedback[style*=block]) .input-group-text,
+#username:has(.invalid-feedback[style*=block]) .form-control,
+#password:has(.invalid-feedback[style*=block]) .input-group-text,
+#password:has(.invalid-feedback[style*=block]) .form-control { border-color: rgba(255, 77, 109, .6) !important; }
+.input-group-text {
+  height: 48px; min-width: 46px; justify-content: center;
+  background: rgba(255, 255, 255, .04) !important; color: var(--nm-cyan) !important;
+  border: 1px solid var(--nm-border) !important; border-right: none !important;
+  border-radius: 12px 0 0 12px !important;
+}
+#login .form-control {
+  height: 48px; font-size: .95rem;
+  background: rgba(8, 9, 22, .65) !important; color: #fff !important;
+  border: 1px solid var(--nm-border) !important; border-radius: 0 12px 12px 0 !important;
+  transition: border-color .2s, box-shadow .2s;
+}
+#login .form-control::placeholder { color: #6a6f99 !important; }
+#login .input-group:focus-within .input-group-text { border-color: var(--nm-cyan) !important; color: #fff !important; }
+#login .form-control:focus {
+  outline: none; border-color: var(--nm-cyan) !important;
+  box-shadow: 0 0 0 3px rgba(34, 227, 255, .18), 0 0 18px rgba(34, 227, 255, .15) !important;
+}
+/* Chrome autofill (light-blue background) — also keeps the focus glow */
+#login .form-control:-webkit-autofill,
+#login .form-control:-webkit-autofill:hover {
+  -webkit-text-fill-color: #fff !important; caret-color: #fff;
+  box-shadow: 0 0 0 1000px var(--nm-input) inset !important;
+  transition: background-color 9999s ease-out 0s;
+}
+#login .form-control:-webkit-autofill:focus {
+  -webkit-text-fill-color: #fff !important;
+  box-shadow: 0 0 0 1000px var(--nm-input) inset, 0 0 0 3px rgba(34, 227, 255, .18), 0 0 18px rgba(34, 227, 255, .15) !important;
+}
+
+/* ---------- Button ---------- */
+.login-btn {
+  height: 48px; margin-top: 8px;
+  font-size: 1rem !important; font-weight: 600; letter-spacing: .04em; text-transform: uppercase;
+  color: #fff !important; border: 1px solid transparent !important; border-radius: 10px !important;
+  background:
+    linear-gradient(rgba(16, 17, 36, .92), rgba(16, 17, 36, .92)) padding-box,
+    linear-gradient(135deg, var(--nm-cyan), var(--nm-violet)) border-box !important;
+  box-shadow: 0 4px 18px rgba(34, 227, 255, .12) !important;
+  transition: box-shadow .2s, background .2s;
+}
+.login-btn:hover, .login-btn:focus {
+  background:
+    linear-gradient(90deg, rgba(34, 227, 255, .16), rgba(168, 85, 247, .16)) padding-box,
+    linear-gradient(#10112a, #10112a) padding-box,
+    linear-gradient(135deg, var(--nm-cyan), var(--nm-violet)) border-box !important;
+  box-shadow: 0 0 18px rgba(34, 227, 255, .35), 0 0 30px rgba(168, 85, 247, .2) !important;
+  text-shadow: 0 0 8px rgba(34, 227, 255, .6);
+}

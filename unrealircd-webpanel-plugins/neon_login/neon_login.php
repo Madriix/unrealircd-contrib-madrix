@@ -2,7 +2,7 @@
 /**
   @title Neon Login
   @author Madrix
-  @description Applies the Neon Midnight theme (theme.css, shipped in the plugin folder) to the login page.
+  @description Applies the Neon Midnight theme (login.css, shipped in the plugin folder) to the login page.
   @contact none
   @version 1.0
   @tested 1.0
@@ -19,8 +19,8 @@ class neon_login
 	public $description = "Applies the Neon Midnight theme to the login page";
 	public $email = "";
 
-	/* The theme ships in the plugin folder: plugins/neon_login/theme.css */
-	public static $css_file = "theme.css";
+	/* Login-only stylesheet, shipped in the plugin folder: plugins/neon_login/login.css */
+	public static $css_file = "login.css";
 
 	function __construct()
 	{
