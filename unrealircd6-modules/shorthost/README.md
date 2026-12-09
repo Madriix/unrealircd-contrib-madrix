@@ -21,7 +21,7 @@ Madrix!~madrix@12546987456321.fr
 | `cpe-12-34.res.rr.com` | `90314857261034.com` |
 | `ip-5-6.proximus.be` | `33018472659310.be` |
 | No reverse DNS (IP only) | `71620394815273.com` |
-| WEBIRC user, gateway host `galaxy-83.1.2.12.ip3f7d9a80.cloud-b20024.irccity.com` | `11840102762668.ip3f7d9a80.cloud-b20024.irccity.com` |
+| WEBIRC user, gateway host `galaxy-83.x.x.x.ip3f7d9a80.cloud-b20024.irccity.com` | `11840102762668.ip3f7d9a80.cloud-b20024.irccity.com` |
 | WEBIRC user, gateway host not matching the pattern | same as everyone (`11840102762668.com`) |
 
 For WEBIRC users (people connecting through a web gateway), if the end of the gateway's host matches the `SHORTHOST_WEBIRC_KEEP` pattern, that part is kept after the number. Everything before it, which may contain the visitor's IP, is dropped. In the pattern, `*` matches anything except a dot. If nothing matches, they get the same format as everyone else. Their number is still derived from their real IP as sent by the gateway.
