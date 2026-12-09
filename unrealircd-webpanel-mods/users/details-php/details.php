@@ -82,7 +82,7 @@ if (isset($_GET['nick']))
           <div class="d-flex justify-content-between align-items-center mb-2">
             <h5 class="card-title mb-0">
               <a data-toggle="collapse" data-bs-toggle="collapse" href="#user-json-log" role="button" aria-expanded="false" aria-controls="user-json-log">
-                JSON Log
+                Raw JSON response
               </a>
             </h5>
             <button type="button" class="btn btn-sm btn-secondary" onclick="copyUserJson(this)">Copy</button>
