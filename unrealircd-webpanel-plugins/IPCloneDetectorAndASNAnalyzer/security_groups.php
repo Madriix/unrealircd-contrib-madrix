@@ -80,6 +80,9 @@ $builtinCount = count(array_filter($groups, function ($g) {
     return !empty($g->builtin);
 }));
 $hidden = ['name', 'priority', 'public', 'builtin'];
+
+/* Debug */
+$debug = false;
 ?>
 <style>
     .irc-sg {
@@ -222,6 +225,15 @@ $hidden = ['name', 'priority', 'public', 'builtin'];
         margin-right: 8px;
     }
 
+    .irc-sg .sg-debug {
+        margin: 4px 0;
+        padding: 6px 8px;
+        font-size: .78rem;
+        white-space: pre-wrap;
+        background: rgba(127, 127, 127, .12);
+        border-radius: 6px;
+    }
+
     .irc-sg .sg-foot {
         padding: 10px 16px;
         font-size: .85rem;
@@ -278,6 +290,9 @@ $hidden = ['name', 'priority', 'public', 'builtin'];
                                 </td>
                                 <td><?= !empty($g->public) ? '✅' : '—' ?></td>
                                 <td>
+                                    <?php if ($debug) : ?>
+                                        <pre class="sg-debug"><?= sg_e(json_encode($d, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE)) ?></pre>
+                                    <?php endif; ?>
                                     <?php if ($d === null) : ?>
                                         <em>details unavailable</em>
                                     <?php else :
@@ -288,7 +303,10 @@ $hidden = ['name', 'priority', 'public', 'builtin'];
                                         <?php else : ?>
                                             <ul class="sg-crit">
                                                 <?php foreach ($crit as $k => $v) : ?>
-                                                    <li><code><?= sg_e($k) ?></code><?= sg_value($v) ?></li>
+                                                    <li><code><?= sg_e($k) ?>:</code> <?= sg_value($v) ?></li>
+                                                    <?php if ($debug) : ?>
+                                                        <li><pre class="sg-debug"><?= sg_e(var_export($v, true)) ?></pre></li>
+                                                    <?php endif; ?>
                                                 <?php endforeach; ?>
                                             </ul>
                                         <?php endif; ?>
