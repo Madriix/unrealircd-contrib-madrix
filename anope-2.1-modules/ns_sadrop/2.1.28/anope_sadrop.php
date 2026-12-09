@@ -1,5 +1,5 @@
 <?php
-require_once __DIR__ . '/anoperpc.php'; // available here: https://github.com/Madriix/unrealircd-contrib-madrix/blob/main/anoperpc/jsonrpc.php
+require_once __DIR__ . '/anoperpc/jsonrpc.php'; // available here: https://github.com/Madriix/unrealircd-contrib-madrix/blob/main/anoperpc/jsonrpc.php
 
 $nick        = 'Toto';          // nickname to drop
 $all         = true;            // true = drop the whole group
