@@ -392,3 +392,30 @@ html body div.dtsp-panesContainer div.dtsp-searchPanes div.dtsp-searchPane div.d
 div.dtsp-panesContainer div.dtsp-searchPane div.dtsp-topRow button.btn:not(.dtsp-nameButton):not(.dtsp-countButton) {
   border: 1px solid rgba(130, 140, 255, .25) !important;
 }
+
+/* ==========================================================
+   User details page (users/details.php): inline light backgrounds
+   ========================================================== */
+/* Security Groups cell and its inner table: inline "background-color: blanchedalmond" */
+[style*="blanchedalmond"] {
+  background-color: rgba(168, 85, 247, .08) !important;
+  border: 1px solid rgba(168, 85, 247, .25) !important;
+}
+code > table[style*="blanchedalmond"] { border: none !important; background: transparent !important; }
+
+/* Reputation badge: inline "background-color: lightgrey" */
+span.badge[style*="lightgrey"], span.badge[style*="lightgray"] {
+  background-color: rgba(255, 77, 109, .1) !important; color: var(--nm-text) !important;
+  border: 1px solid rgba(255, 77, 109, .35) !important; box-shadow: 0 0 10px rgba(255, 77, 109, .15);
+}
+
+/* Bootstrap contextual table colours (e.g. thead.table-info on the Channels card) */
+.table-info, thead.table-info, .table-info > th, .table-info > td,
+.table-success, .table-success > th, .table-success > td,
+.table-warning, .table-warning > th, .table-warning > td,
+.table-danger, .table-danger > th, .table-danger > td,
+.table-light, .table-light > th, .table-light > td,
+.table-secondary, .table-secondary > th, .table-secondary > td,
+.table-active, .table-active > th, .table-active > td {
+  background-color: transparent !important; color: var(--nm-text) !important;
+}
