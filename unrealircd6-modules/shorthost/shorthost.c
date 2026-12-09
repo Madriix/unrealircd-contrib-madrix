@@ -33,7 +33,7 @@
 #define SHORTHOST_WEBIRC_KEEP ".ip*.cloud-*.irccity.com"
                        /* WEBIRC: if the end of the gateway's host matches this pattern,
                         * keep that part after the number. '*' matches anything except a dot.
-                        * galaxy-193.27.21.9.ip3f7d9a80.cloud-b20024.irccity.com
+                        * galaxy-83.1.2.12.ip3f7d9a80.cloud-b20024.irccity.com
                         *   -> 11840102762668.ip3f7d9a80.cloud-b20024.irccity.com
                         * No match -> normal format. "" = same as everyone. */
 
