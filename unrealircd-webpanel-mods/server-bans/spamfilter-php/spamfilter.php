@@ -290,7 +290,7 @@ if (!is_array($spamfilter))
 		{
 			echo "<tr class=\"sf_row\" data-sf-index=\"".(int)$idx."\">";
 			/* Entries from the config file cannot be removed through RPC */
-			if (!empty($sf->set_in_config))
+			if (false&&!empty($sf->set_in_config))
 				echo "<td><input type=\"checkbox\" disabled title=\"Set in the configuration file\"></td>";
 			else
 				echo "<td><input type=\"checkbox\" value=\"" . h(base64_encode($sf->name).",".base64_encode($sf->match_type).",".base64_encode($sf->spamfilter_targets).",".base64_encode($sf->ban_action)) . "\" name=\"sf[]\"></td>";
