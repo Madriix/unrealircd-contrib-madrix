@@ -213,6 +213,12 @@ input[type=file]::file-selector-button {
 .btn-warning { background: linear-gradient(135deg, var(--nm-yellow), #ff9f1c) !important; border: none !important; color: #2a1a00 !important; }
 .btn-info    { background: linear-gradient(135deg, var(--nm-cyan), #0096c7) !important; border: none !important; color: #00222b !important; }
 .btn-secondary, .btn-light, .btn-dark { background: rgba(255,255,255,.08) !important; border: 1px solid var(--nm-border) !important; color: #fff !important; }
+/* Plain .btn without a colour variant (e.g. accordion headers on Network Health)
+   and .btn-link: Bootstrap gives them #212529, unreadable on the dark theme */
+.btn:not([class*="btn-"]), .btn-link { color: var(--nm-text) !important; }
+.btn:not([class*="btn-"]):hover, .btn-link:hover { color: #fff !important; text-shadow: 0 0 10px rgba(34, 227, 255, .5); text-decoration: none; }
+.card-header .btn:not([class*="btn-"]), .card-header .btn-link { font-weight: 600 !important; box-shadow: none !important; }
+.card-header .btn:focus { box-shadow: none !important; }
 .btn-outline-primary, .btn-outline-secondary, .btn-outline-danger, .btn-outline-success {
   background: transparent !important; color: var(--nm-cyan) !important; border: 1px solid rgba(34,227,255,.45) !important;
 }
