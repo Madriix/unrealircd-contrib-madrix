@@ -15,6 +15,6 @@ Contributions for UnrealIRCd and Anope: modules, Web Panel plugins, tools and tr
 | [`unrealircd-webpanel-plugins/unrealdocs`](unrealircd-webpanel-plugins/unrealdocs) | Web Panel plugin | Browse and search the official UnrealIRCd documentation from the panel. |
 | [`unrealircd-webpanel-plugins/user_history`](unrealircd-webpanel-plugins/user_history) | Web Panel plugin | History profile for a nick, IP, account or ban ID (connections, bans, sanctions, nick changes). Requires UnrealIRCd 6.1.1+. |
 | [`anoperpc/jsonrpc.php`](anoperpc/jsonrpc.php) | PHP client | `AnopeRPC`, a small JSON-RPC 2.0 client for Anope. |
-| [`anope-translations/anope-2.1.28/anope.fr_FR.po`](anope-translations/anope-2.1.28/anope.fr_FR.po) | Translation | French translation for Anope 2.1.28 (non-inclusive wording, unlike the official translation). |
+| [`anope-translations/2.1.28/anope.fr_FR.po`](anope-translations/2.1.28/anope.fr_FR.po) | Translation | French translation for Anope 2.1.28 (non-inclusive wording, unlike the official translation). |
 
 Installation and usage instructions are in each folder's own README.
