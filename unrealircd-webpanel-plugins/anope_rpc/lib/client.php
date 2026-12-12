@@ -6,7 +6,7 @@
  */
 
 /** Plugin version (keep in sync with anope_rpc.php); also used to bust the CSS/JS cache */
-const AR_VERSION = '1.6';
+const AR_VERSION = '1.7';
 
 require_once __DIR__ . '/i18n.php';
 require_once __DIR__ . '/ctcp.php';

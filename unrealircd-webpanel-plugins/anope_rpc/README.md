@@ -1,6 +1,6 @@
 # anope_rpc — Anope plugin for the UnrealIRCd WebPanel
 
-Adds an **Anope** menu to the webpanel, available in **English** (default), **French**, **Spanish**, **Dutch**, **German** and **Polish**.
+Adds an **Anope** menu to the webpanel, available in **English** (default), **French**, **Spanish**, **Dutch**, **German**, **Polish** and **Italian**.
 
 | Page | Contents |
 |---|---|
@@ -62,8 +62,8 @@ The language is chosen in this order:
 
 Translations live in `lang/xx.php`. Each one is a PHP array whose keys are the English strings. To add a language:
 
-1. Copy `lang/fr.php` to `lang/it.php` (for example) and translate the values.
-2. Add `'it' => 'Italiano'` to `ANOPE_LANGS` in `lib/i18n.php`.
+1. Copy `lang/fr.php` to `lang/pt.php` (for example) and translate the values.
+2. Add `'pt' => 'Português'` to `ANOPE_LANGS` in `lib/i18n.php`.
 
 Any string that has no translation is shown in English. Placeholders (`%s`, `%d`) must be kept. If a language needs them in a different order, use positional placeholders such as `%2$s`.
 

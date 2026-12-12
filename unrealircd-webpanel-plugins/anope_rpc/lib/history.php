@@ -191,6 +191,49 @@ class AnopeHistory
 		return [(int)$r[0], (int)$r[1]];
 	}
 
+	/**
+	 * Identifications per account since a local 'Y-m-d H' key.
+	 * Keys are lowercased account names (IRC account names are case-insensitive).
+	 * Returns [account => identifications]
+	 */
+	public static function identsByAccount(string $hourKey): array
+	{
+		$db = self::db();
+		if (!$db) return [];
+		$st = $db->prepare('SELECT lower(account) AS a, COUNT(*) AS c FROM idents WHERE hour >= ? GROUP BY lower(account)');
+		$st->execute([$hourKey]);
+		$out = [];
+		foreach ($st as $r) $out[$r['a']] = (int)$r['c'];
+		return $out;
+	}
+
+	/**
+	 * Stats per e-mail domain. history.sqlite has no e-mails, so the domain of each
+	 * account comes from the Anope account list and is joined here with the idents table.
+	 * Returns [domain => ['accounts', 'new', 'active', 'idents']], sorted by accounts desc.
+	 */
+	public static function domainStats(array $accounts, int $days = 30): array
+	{
+		$since = time() - $days * 86400;
+		$idents = self::identsByAccount(date('Y-m-d H', $since));
+		$out = [];
+		foreach ($accounts as $a) {
+			$mail = strtolower(trim(a_email($a)));
+			$at = strrpos($mail, '@');
+			$dom = $at === false ? '' : substr($mail, $at + 1);
+			if ($dom === '') $dom = '—';
+			$d = &$out[$dom];
+			$d = $d ?? ['accounts' => 0, 'new' => 0, 'active' => 0, 'idents' => 0];
+			$d['accounts']++;
+			if (a_reg($a) >= $since) $d['new']++;
+			$n = $idents[strtolower(a_name($a))] ?? 0;
+			if ($n > 0) { $d['active']++; $d['idents'] += $n; }
+			unset($d);
+		}
+		uasort($out, fn($x, $y) => $y['accounts'] <=> $x['accounts']);
+		return $out;
+	}
+
 	/** Most frequent accounts since a local 'Y-m-d H' key */
 	public static function topAccounts(string $hourKey, int $limit = 10): array
 	{
@@ -213,6 +256,7 @@ function ar_month(int $ts): string
 		'es' => ['ene.','feb.','mar.','abr.','may.','jun.','jul.','ago.','sept.','oct.','nov.','dic.'],
 		'de' => ['Jan.','Feb.','März','Apr.','Mai','Juni','Juli','Aug.','Sept.','Okt.','Nov.','Dez.'],
 		'nl' => ['jan.','feb.','mrt.','apr.','mei','jun.','jul.','aug.','sep.','okt.','nov.','dec.'],
+		'it' => ['gen','feb','mar','apr','mag','giu','lug','ago','set','ott','nov','dic'],
 		'pl' => ['sty','lut','mar','kwi','maj','cze','lip','sie','wrz','paź','lis','gru'],
 	];
 	$l = $m[ar_lang()] ?? $m['en'];

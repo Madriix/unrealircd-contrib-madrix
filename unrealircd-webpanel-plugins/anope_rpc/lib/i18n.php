@@ -12,6 +12,7 @@ const ANOPE_LANGS = [
 	'nl' => 'Nederlands',
 	'de' => 'Deutsch',
 	'pl' => 'Polski',
+	'it' => 'Italiano',
 ];
 
 function ar_lang(): string
@@ -65,7 +66,7 @@ function ar_n($n): string
 {
 	[$dec, $th] = match (ar_lang()) {
 		'en' => ['.', ','],
-		'de', 'nl', 'es' => [',', '.'],
+		'de', 'nl', 'es', 'it' => [',', '.'],
 		default => [',', ' '], // fr, pl
 	};
 	return number_format((float)$n, 0, $dec, $th);

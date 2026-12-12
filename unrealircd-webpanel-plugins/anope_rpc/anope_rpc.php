@@ -2,9 +2,9 @@
 /**
 @title Anope RPC
 @author Madrix
-@description Full Anope 2.1 interface over JSON-RPC: dashboard, users, channels, accounts, servers, opers and tools. Available in English, French, Spanish, Dutch, German and Polish.
+@description Full Anope 2.1 interface over JSON-RPC: dashboard, users, channels, accounts, servers, opers and tools. Available in English, French, Spanish, Dutch, German, Polish and Italian.
 @contact armyndev@outlook.com
-@version 1.6
+@version 1.7
 @tested 1.0
 @minver 0.9
 @maxver *
@@ -19,8 +19,8 @@ class anope_rpc
 {
 	public $name = "anope_rpc";
 	public $author = "Madrix";
-	public $version = "1.6";
-	public $description = "Anope 2.1 interface over JSON-RPC (rpc_data, rpc_message, rpc_user) — EN/FR/ES/NL/DE/PL";
+	public $version = "1.7";
+	public $description = "Anope 2.1 interface over JSON-RPC (rpc_data, rpc_message, rpc_user) — EN/FR/ES/NL/DE/PL/IT";
 	public $email = "armyndev@outlook.com";
 
 	function __construct()

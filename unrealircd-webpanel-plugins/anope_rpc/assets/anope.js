@@ -19,8 +19,8 @@
 				return true;
 			});
 			$("table.anope-dt").each(function () {
-				var order = this.id === "anope-channels" ? [[1, "desc"]] : this.id === "anope-accounts" ? [[1, "desc"]] : [[0, "asc"]];
-				$(this).DataTable({ pageLength: 50, order: order, language: dtLang, autoWidth: false });
+				var order = this.id === "anope-channels" ? [[1, "desc"]] : this.id === "anope-accounts" ? [[1, "desc"]] : this.id === "anope-domains" ? [[1, "desc"]] : [[0, "asc"]];
+				$(this).DataTable({ pageLength: this.id === "anope-domains" ? 10 : 50, order: order, language: dtLang, autoWidth: false });
 			});
 		}
 		$("input[name=f]").on("change", function () {

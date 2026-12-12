@@ -74,7 +74,47 @@ $week = count(array_filter($accs, fn($a) => a_reg($a) > time() - 7 * 86400));
 		<div><span class="v text-muted"><?= ar_n($dormant) ?></span> <?= th('inactive for over 6 months') ?></div>
 	</div></div></div>
 </div>
-<table id="anope-accounts" class="table table-sm table-hover anope-dt w-100">
+<?php
+/* ---------- Stats per e-mail domain (admins only: derived from e-mails) ---------- */
+if ($admin):
+	require_once __DIR__ . "/lib/history.php";
+	$hasHist = AnopeHistory::db() !== null;
+	$doms = $hasHist ? AnopeHistory::domainStats($accs, 30) : [];
+	$total = max(count($accs), 1);
+	$first = (int)AnopeHistory::meta('first_poll');
+?>
+<div class="row">
+	<div class="col-lg-4 mb-3"><div class="card h-100"><div class="card-header"><?= th('Top e-mail domains') ?></div>
+		<div class="card-body"><?php ar_bars(array_map(fn($d) => $d['accounts'], $doms), 10); ?></div></div></div>
+	<div class="col-lg-8 mb-3"><div class="card h-100"><div class="card-header"><?= th('Stats per e-mail domain (last 30 days)') ?></div>
+		<div class="card-body">
+		<?php if (!$hasHist): ?>
+			<div class="alert alert-warning mb-0"><?= ar_h(AnopeHistory::lastError()) ?></div>
+		<?php else: ?>
+			<table id="anope-domains" class="table table-sm table-hover anope-dt w-100">
+				<thead><tr><th><?= th('Domain') ?></th><th><?= th('Accounts') ?></th><th>%</th><th><?= th('New (30 d)') ?></th>
+					<th><?= th('Active (30 d)') ?></th><th><?= th('Identifications (30 d)') ?></th></tr></thead>
+				<tbody>
+				<?php foreach ($doms as $dom => $d): ?>
+					<tr>
+						<td><b><?= ar_h($dom) ?></b></td>
+						<td data-order="<?= $d['accounts'] ?>"><?= ar_n($d['accounts']) ?></td>
+						<td data-order="<?= $d['accounts'] ?>" class="small text-muted"><?= round(100 * $d['accounts'] / $total, 1) ?>%</td>
+						<td data-order="<?= $d['new'] ?>"><?= ar_n($d['new']) ?></td>
+						<td data-order="<?= $d['active'] ?>"><?= ar_n($d['active']) ?> <span class="small text-muted">(<?= round(100 * $d['active'] / max($d['accounts'], 1)) ?>%)</span></td>
+						<td data-order="<?= $d['idents'] ?>"><?= ar_n($d['idents']) ?></td>
+					</tr>
+				<?php endforeach; ?>
+				</tbody>
+			</table>
+			<?php if ($first > time() - 30 * 86400): ?>
+				<div class="small text-muted"><?= th('Identification history only starts on %s.', ar_date($first)) ?></div>
+			<?php endif; ?>
+		<?php endif; ?>
+		</div></div></div>
+</div>
+<?php endif; ?>
+<table id="anope-accounts"class="table table-sm table-hover anope-dt w-100">
 	<thead><tr><th><?= th('Account') ?></th><th><?= th('Registered') ?></th><th><?= th('Last seen') ?></th><th><?= th('Nicks') ?></th><?= $admin ? '<th>' . th('E-mail') . '</th>' : '' ?></tr></thead>
 	<tbody>
 	<?php foreach ($accs as $a): ?>
