@@ -18,6 +18,7 @@ An UnrealIRCd 6 module that attaches custom data to a connected user. You set th
 |---|---|
 | `userdata.c` | The UnrealIRCd module |
 | `rpc_userdata.php` | Example PHP page that sets the value and reads it back |
+| `rpc_userdata.js` | Example JavaScript that sets the value and reads it back |
 | `README.md` | This file |
 
 ## Installation
