@@ -5,6 +5,8 @@ An UnrealIRCd 6 module that attaches custom data to a connected user. You set th
 - in **WHOIS**, as `Nick :user_data: ipv6=2001:db8::1 other=test` (numeric 320), and
 - in the user's **JSON** returned by `user.get` / `user.list`, as `"user_data": {"ipv6": "2001:db8::1", "other": "test"}`.
 
+With an optional patch to UnrealIRCd itself, the `ctcp_version` key can also be used in crules (security groups, spamfilters…) through `match_userdata_ctcp_version('pattern')`. See [Using ctcp_version in crules](#using-ctcp_version-in-crules-optional-core-patch).
+
 ## Requirements
 
 - UnrealIRCd 6.1.8 or later (tested version: 6.2.8)
@@ -19,6 +21,7 @@ An UnrealIRCd 6 module that attaches custom data to a connected user. You set th
 | `userdata.c` | The UnrealIRCd module |
 | `rpc_userdata.php` | Example PHP page that sets the value and reads it back |
 | `rpc_userdata.js` | Example JavaScript that sets the value and reads it back |
+| `crule_match_userdata_ctcp_version-6.2.8.patch` | Optional patch for UnrealIRCd 6.2.8 that adds the `match_userdata_ctcp_version()` crule function |
 | `README.md` | This file |
 
 ## Installation
@@ -156,6 +159,123 @@ $value = [
 ```
 
 It then calls `user.get` and prints the `user_data` field followed by the full user JSON. The file also contains commented examples for `merge` and `userdata.del`.
+
+## Using ctcp_version in crules (optional core patch)
+
+UnrealIRCd has no crule function that reads data set by a module, and a module can't add one: the list of crule functions is fixed in `src/modules/crule.c`. To use the `ctcp_version` key in a `rule`, UnrealIRCd itself has to be patched. The module doesn't need any change.
+
+### What the function does
+
+```
+match_userdata_ctcp_version('pattern')
+```
+
+- Reads the `user_data` value of the user, and the `ctcp_version` key in it.
+- Returns **true** if that key matches `pattern`, **false** otherwise.
+- Matching is case-insensitive, with `*` (any characters) and `?` (one character) wildcards. The whole value must match, so use `*` around the text you look for (`'*HexChat*'`, not `'HexChat'`).
+- Returns **false** when the module isn't loaded, the user has no value, the value isn't an object, or `ctcp_version` is missing or isn't a string.
+
+### Installing it
+
+Do this in the same UnrealIRCd source directory you build from (tested on 6.2.8).
+
+**Option 1: apply the patch**
+
+```sh
+cd unrealircd-6.2.8
+patch -p1 < /path/to/crule_match_userdata_ctcp_version-6.2.8.patch
+make && make install
+```
+
+**Option 2: add the lines by hand** in `src/modules/crule.c`, in three places.
+
+1. With the other prototypes near the top, after the line `static int crule_match_tls_cipher(crule_context *, int, void **);`, add:
+   ```c
+   static int crule_match_userdata_ctcp_version(crule_context *, int, void **);
+   ```
+
+2. In the table of functions, after the line `{"match_tls_cipher", 1, crule_match_tls_cipher},`, add:
+   ```c
+       {"match_userdata_ctcp_version", 1, crule_match_userdata_ctcp_version},
+   ```
+   The `1` is the number of arguments the function takes.
+
+3. After the whole `crule_match_tls_cipher()` function (just before `static int crule_idle_time(crule_context *context, ...`), add:
+   ```c
+   /* match_userdata_ctcp_version('mask'): matches the "ctcp_version" key of the
+    * "user_data" value set by the third/userdata module (JSON object).
+    * Returns false if the module isn't loaded, no value is set, or the key
+    * is missing or not a string.
+    */
+   #define CRULE_USERDATA_MD_NAME   "user_data"
+   #define CRULE_USERDATA_CTCP_KEY    "ctcp_version"
+   static int crule_match_userdata_ctcp_version(crule_context *context, int numargs, void *crulearg[])
+   {
+   	const char *arg = (char *)crulearg[0];
+   	const char *raw;
+   	json_t *val, *ver;
+   	int ret = 0;
+
+   	if (!context || !context->client)
+   		return 0;
+
+   	raw = moddata_client_get(context->client, CRULE_USERDATA_MD_NAME);
+   	if (!raw)
+   		return 0;
+
+   	val = json_loads(raw, JSON_DECODE_ANY, NULL);
+   	if (!val)
+   		return 0;
+
+   	ver = json_is_object(val) ? json_object_get(val, CRULE_USERDATA_CTCP_KEY) : NULL;
+   	if (ver && json_is_string(ver) && match_simple(arg, json_string_value(ver)))
+   		ret = 1;
+
+   	json_decref(val);
+   	return ret;
+   }
+   ```
+
+Then run `make && make install`.
+
+With either option, **restart** UnrealIRCd afterwards: `crule` is a core module, and a `/REHASH` may not reload it.
+
+To check that it worked, add a rule that uses the function and run `./unrealircd configtest`. An unpatched server rejects it with `rule contains an invalid expression: Unknown function`.
+
+### Using it
+
+Put the pattern between single quotes. Inside the quotes it can contain spaces and any character except `'`, up to 160 characters.
+
+Block private and channel messages from a given client:
+
+```
+spamfilter {
+    rule "match_userdata_ctcp_version('*python-requests*')";
+    target { private; channel; }
+    action block;
+    reason "Bots are not allowed to talk";
+}
+```
+
+Group users by client, then use the group anywhere a security group is accepted:
+
+```
+security-group mibbit-users {
+    rule "match_userdata_ctcp_version('*Mibbit*')";
+}
+```
+
+Combine it with other crule functions using `&&`, `||`, `!` and parentheses:
+
+```
+rule "!is_identified() && match_userdata_ctcp_version('*Mozilla/5.0 (X11*')";
+```
+
+### Limits
+
+- The value is set through JSON-RPC **after** the user has connected. Checks done at connect time (`allow` blocks, `ban user`, security groups evaluated on connect) never see it, so the function returns false there. Rules evaluated later, such as spamfilters on messages, do see it.
+- The key name is fixed in the code (`CRULE_USERDATA_CTCP_KEY`). To use another key, change that `#define` and rebuild.
+- This is a change to UnrealIRCd itself: apply it again after every UnrealIRCd upgrade, on every server whose configuration uses the function. A server without it will refuse a configuration that uses it.
 
 ## WHOIS visibility
 

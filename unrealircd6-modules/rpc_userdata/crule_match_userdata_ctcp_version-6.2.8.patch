@@ -1,0 +1,58 @@
+--- a/src/modules/crule.c
++++ b/src/modules/crule.c
+@@ -155,6 +155,7 @@
+ static int crule_is_local(crule_context *, int, void **);
+ static int crule_match_sni(crule_context *, int, void **);
+ static int crule_match_tls_cipher(crule_context *, int, void **);
++static int crule_match_userdata_ctcp_version(crule_context *, int, void **);
+ static int crule_idle_time(crule_context *, int, void **);
+ static int crule_match_server(crule_context *, int, void **);
+ static int crule_match_vhost(crule_context *, int, void **);
+@@ -253,6 +254,7 @@
+     {"match_server", 1, crule_match_server},
+     {"match_sni", 1, crule_match_sni},
+     {"match_tls_cipher", 1, crule_match_tls_cipher},
++    {"match_userdata_ctcp_version", 1, crule_match_userdata_ctcp_version},
+     {"match_vhost", 1, crule_match_vhost},
+     {"max_repeat_count", 0, crule_max_repeat_count},
+     {"messages_received", 0, crule_messages_received},
+@@ -760,6 +762,39 @@
+ 	return 0;
+ }
+ 
++/* match_userdata_ctcp_version('mask'): matches the "ctcp_version" key of the
++ * "user_data" value set by the third/userdata module (JSON object).
++ * Returns false if the module isn't loaded, no value is set, or the key
++ * is missing or not a string.
++ */
++#define CRULE_USERDATA_MD_NAME   "user_data"
++#define CRULE_USERDATA_CTCP_KEY    "ctcp_version"
++static int crule_match_userdata_ctcp_version(crule_context *context, int numargs, void *crulearg[])
++{
++	const char *arg = (char *)crulearg[0];
++	const char *raw;
++	json_t *val, *ver;
++	int ret = 0;
++
++	if (!context || !context->client)
++		return 0;
++
++	raw = moddata_client_get(context->client, CRULE_USERDATA_MD_NAME);
++	if (!raw)
++		return 0;
++
++	val = json_loads(raw, JSON_DECODE_ANY, NULL);
++	if (!val)
++		return 0;
++
++	ver = json_is_object(val) ? json_object_get(val, CRULE_USERDATA_CTCP_KEY) : NULL;
++	if (ver && json_is_string(ver) && match_simple(arg, json_string_value(ver)))
++		ret = 1;
++
++	json_decref(val);
++	return ret;
++}
++
+ static int crule_idle_time(crule_context *context, int numargs, void *crulearg[])
+ {
+ 	if (!context || !context->client || !MyUser(context->client))
