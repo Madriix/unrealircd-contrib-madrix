@@ -81,6 +81,17 @@ $builtinCount = count(array_filter($groups, function ($g) {
 }));
 $hidden = ['name', 'priority', 'public', 'builtin'];
 
+/* ---- Data for the "View security group" popup (same order as the table) ---- */
+$sg_view = [];
+foreach ($groups as $g) {
+    $d = $details[$g->name] ?? null;
+    $sg_view[] = [
+        'group' => (object)array_merge((array)$g, (array)$d),
+        'has_details' => $d !== null,
+        'members' => array_values($members[$g->name] ?? []),
+    ];
+}
+
 /* Debug */
 $debug = false;
 ?>
@@ -170,6 +181,34 @@ $debug = false;
 
     .irc-sg tbody tr:hover td {
         background: var(--irc-accent-soft);
+    }
+
+    .irc-sg tr.sg-row td {
+        cursor: pointer;
+    }
+
+    .irc-sg tr.sg-row td details {
+        cursor: auto;
+    }
+
+    #view_sg_body td {
+        vertical-align: top;
+    }
+
+    #view_sg_body td:first-child {
+        white-space: nowrap;
+        padding-right: 1.5em;
+        font-weight: bold;
+    }
+
+    #view_sg_body .sg-view-members {
+        max-height: 200px;
+        overflow-y: auto;
+    }
+
+    #view_sg_body .sg-view-members a {
+        display: inline-block;
+        margin-right: 8px;
     }
 
     .irc-sg .sg-name {
@@ -274,11 +313,11 @@ $debug = false;
                                 <td colspan="6">No security group found.</td>
                             </tr>
                         <?php endif; ?>
-                        <?php foreach ($groups as $g) :
+                        <?php foreach ($groups as $idx => $g) :
                             $d = $details[$g->name] ?? null;
                             $m = $members[$g->name] ?? [];
                         ?>
-                            <tr>
+                            <tr class="sg-row" data-sg-index="<?= (int)$idx ?>">
                                 <td><?= (int)($g->priority ?? 0) ?></td>
                                 <td class="sg-name"><?= sg_e($g->name) ?></td>
                                 <td>
@@ -339,6 +378,115 @@ $debug = false;
         </section>
     <?php endif; ?>
 </div>
+
+<!-- View security group -->
+<div class="modal" id="view_sg" tabindex="-1" role="dialog" aria-labelledby="view_sg_title" aria-hidden="true">
+    <div class="modal-dialog modal-xl" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="view_sg_title">View security group</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span></button>
+            </div>
+            <div class="modal-body">
+                <ul class="nav nav-tabs" role="tablist">
+                    <li class="nav-item" role="presentation"><a class="nav-link active" href="#sg_info_pane" aria-controls="sg_info_pane" role="tab" data-toggle="tab">Security group</a></li>
+                    <li class="nav-item" role="presentation"><a class="nav-link" href="#sg_json_pane" aria-controls="sg_json_pane" role="tab" data-toggle="tab">JSON</a></li>
+                </ul>
+
+                <div class="tab-content">
+                    <div class="tab-pane show active" id="sg_info_pane">
+                        <table class="table-sm table-responsive caption-top table-hover">
+                            <tbody id="view_sg_body"></tbody>
+                        </table>
+                    </div>
+                    <div class="tab-pane" id="sg_json_pane">
+                        <div class="card-text tdwrap" id="view_sg_json"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="<?= sg_e(get_config("base_url")) ?>js/json-formatter.umd.js"></script>
+<script>
+    /* JSONFormatter turns every string that starts with "http" into a link.
+     * Group criteria may contain arbitrary text, so never do that.
+     */
+    Object.defineProperty(JSONFormatter.prototype, 'isUrl', { get: function() { return false; }, configurable: true });
+
+    /* Data from PHP. The JSON_HEX_* flags make it safe to embed inside <script>. */
+    var sg_list = <?php
+        $json_flags = JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_INVALID_UTF8_SUBSTITUTE;
+        $j = json_encode($sg_view, $json_flags);
+        echo ($j === false) ? '[]' : $j;
+    ?>;
+    var sg_hidden = <?= json_encode($hidden, $json_flags) ?>;
+    var sg_user_url = <?= json_encode(get_config("base_url") . 'users/details.php?nick=', $json_flags) ?>;
+
+    /* Build the display of a value. Always set as text, never as HTML. */
+    function sg_view_value(v) {
+        if (v === null || v === undefined || v === '' || (Array.isArray(v) && !v.length))
+            return $('<code>').text('-');
+        if (typeof v === 'boolean')
+            return $('<code>').text(v ? 'yes' : 'no');
+        if (Array.isArray(v) && v.every(function(x) { return x === null || typeof x !== 'object'; }))
+            return $('<pre class="tdwrap" style="margin:0">').text(v.join('\n'));
+        if (typeof v === 'object')
+            return $('<pre class="tdwrap" style="margin:0">').text(JSON.stringify(v, null, 2));
+        return $('<code>').text('' + v);
+    }
+
+    function sg_add_row(tbody, label, content) {
+        tbody.append($('<tr>').append($('<td>').text(label)).append($('<td class="tdwrap">').append(content)));
+    }
+
+    function view_sg(idx) {
+        var entry = sg_list[idx];
+        if (!entry)
+            return;
+        var g = entry.group;
+
+        var tbody = $('#view_sg_body').empty();
+        sg_add_row(tbody, 'Name', sg_view_value(g.name));
+        sg_add_row(tbody, 'Priority', sg_view_value(g.priority || 0));
+        sg_add_row(tbody, 'Type', sg_view_value(g.builtin ? 'built-in' : 'custom'));
+        sg_add_row(tbody, 'Public', sg_view_value(!!g['public']));
+
+        if (!entry.has_details)
+            sg_add_row(tbody, 'Criteria', $('<em>').text('details unavailable'));
+        else
+            Object.keys(g).forEach(function(k) {
+                if (sg_hidden.indexOf(k) === -1)
+                    sg_add_row(tbody, k, sg_view_value(g[k]));
+            });
+
+        var users = $('<div class="sg-view-members">');
+        entry.members.forEach(function(nick) {
+            users.append($('<a>').attr('href', sg_user_url + encodeURIComponent(nick)).text(nick), ' ');
+        });
+        sg_add_row(tbody, 'Connected users (' + entry.members.length + ')', entry.members.length ? users : sg_view_value(''));
+
+        $('#view_sg_json').empty().append(new JSONFormatter(g, 99).render());
+
+        /* Always open on the first tab */
+        $('#view_sg a[href="#sg_info_pane"]').tab('show');
+        $('#view_sg').modal('show');
+    }
+
+    $(document).ready(function() {
+        /* Click anywhere on a row, except on the connected users list and links */
+        $('#sgTable').on('click', 'tr.sg-row', function(e) {
+            if ($(e.target).closest('a, details').length)
+                return;
+            view_sg($(this).data('sg-index'));
+        });
+    });
+</script>
 
 <script>
     (function() {
