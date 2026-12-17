@@ -1,0 +1,32 @@
+#rq { --rq-line: rgba(127,127,127,.3); padding-bottom: 90px; }
+#rq .tab-content { padding-top: 16px; }
+#rq .rq-muted { opacity: .7; }
+#rq .rq-mono, #rq_confirm .rq-mono { font-family: SFMono-Regular, Menlo, Consolas, monospace; }
+#rq .rq-line { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+#rq .rq-line[hidden] { display: none; }
+#rq .rq-line .form-control { width: auto; min-width: 0; }
+#rq #rq_q { flex: 1 1 300px; }
+#rq .rq-builder #rq_field, #rq .rq-builder #rq_value { flex: 1 1 150px; max-width: 320px; }
+#rq #rq_method { flex: 0 1 420px; }
+#rq .rq-help summary, #rq_extra_box summary { cursor: pointer; margin-bottom: 8px; }
+#rq .rq-example { display: inline-block; margin: 0 6px 6px 0; padding: 2px 10px; border: 1px solid var(--rq-line); border-radius: 999px; font: .82rem SFMono-Regular, Menlo, Consolas, monospace; }
+#rq .rq-syntax td { padding: 3px 18px 3px 0; vertical-align: top; }
+#rq .rq-syntax td:first-child { white-space: nowrap; }
+#rq .rq-status { margin: 12px 0; white-space: pre-line; }
+#rq .rq-error { border-left: 3px solid #dc3545; padding-left: 10px; }
+#rq .rq-scroll { overflow-x: auto; }
+#rq #rq_table tbody tr { cursor: pointer; }
+#rq #rq_table th { white-space: nowrap; cursor: pointer; }
+#rq #rq_table td { max-width: 340px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#rq .rq-param { display: grid; grid-template-columns: 190px minmax(0, 420px); gap: 2px 12px; align-items: center; margin-bottom: 10px; }
+#rq .rq-param small { grid-column: 2; opacity: .7; }
+#rq #rq_extra_box { margin: 10px 0; }
+#rq #rq_extra { max-width: 622px; }
+#rq_result, #rq_view_json { overflow-x: auto; padding-top: 10px; }
+#rq_view .rq-details td { padding: 4px 18px 4px 0; vertical-align: top; overflow-wrap: anywhere; }
+#rq_view .rq-details td:first-child { font-weight: bold; white-space: nowrap; }
+#rq_confirm_text { white-space: pre-wrap; overflow-wrap: anywhere; color: inherit; }
+@media (max-width: 600px) {
+	#rq .rq-param { grid-template-columns: 1fr; }
+	#rq .rq-param small { grid-column: 1; }
+}
