@@ -20,6 +20,8 @@
 #rq #rq_table td { max-width: 340px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 #rq .rq-param { display: grid; grid-template-columns: 190px minmax(0, 420px); gap: 2px 12px; align-items: center; margin-bottom: 10px; }
 #rq .rq-param small { grid-column: 2; opacity: .7; }
+#rq #rq_method_note { margin-bottom: 12px; }
+#rq #rq_custom_params { min-height: 120px; }
 #rq #rq_extra_box { margin: 10px 0; }
 #rq #rq_extra { max-width: 622px; }
 #rq_result, #rq_view_json { overflow-x: auto; padding-top: 10px; }

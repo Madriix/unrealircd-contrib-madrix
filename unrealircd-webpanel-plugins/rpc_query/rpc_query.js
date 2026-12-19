@@ -251,6 +251,78 @@
 
 	/* ---- RPC call ---- */
 
+	var CUSTOM = '__custom__';
+	var HISTORY = 'rq_custom_history';
+
+	/* Recent custom commands. Only in this browser: it may be unavailable or empty. */
+	function history_get() {
+		try { return JSON.parse(localStorage.getItem(HISTORY)) || []; } catch (e) { return []; }
+	}
+	function history_add(method, params) {
+		var text = JSON.stringify(params);
+		var h = history_get().filter(function (x) { return !(x.method === method && JSON.stringify(x.params) === text); });
+		h.unshift({ method: method, params: params });
+		try { localStorage.setItem(HISTORY, JSON.stringify(h.slice(0, 20))); } catch (e) { }
+		show_history();
+	}
+	function show_history() {
+		var sel = $id('rq_custom_recent'), first = el('option', history_get().length ? 'Choose a recent command' : 'No recent command yet');
+		first.value = '';
+		sel.replaceChildren(first);
+		history_get().forEach(function (x, i) {
+			var t = x.method + ' ' + JSON.stringify(x.params);
+			var o = el('option', t.length > 90 ? t.slice(0, 90) + '...' : t);
+			o.value = i;
+			sel.appendChild(o);
+		});
+	}
+	$id('rq_custom_recent').addEventListener('change', function () {
+		var x = history_get()[this.value];
+		if (x) {
+			$id('rq_custom_method').value = x.method;
+			$id('rq_custom_params').value = Object.keys(x.params).length ? JSON.stringify(x.params, null, 2) : '';
+		}
+		this.value = '';
+	});
+
+	/* Same rule as the server (rq_method_policy), so the confirmation is asked before, not refused after */
+	function method_info(name) {
+		return methods[name] || {
+			name: name, known: false, available: true, blocked: null, allowed: true,
+			write: !/\.(list|get|info|status|[a-z]+_list)$/.test(name)
+		};
+	}
+
+	function get_custom() {
+		var name = $id('rq_custom_method').value.trim(), text = $id('rq_custom_params').value.trim(), params = {};
+		if (text) {
+			try { params = JSON.parse(text); } catch (e) { throw new Error('The parameters are not valid JSON: ' + e.message); }
+			if (params === null || typeof params !== 'object' || Array.isArray(params))
+				throw new Error('The parameters must be a JSON object, like {"nick": "Bob"}');
+			/* A whole JSON-RPC request was pasted */
+			if (typeof params.method === 'string' && (params.jsonrpc !== undefined || params.params !== undefined || !name)) {
+				name = params.method;
+				params = params.params === undefined || params.params === null ? {} : params.params;
+				if (typeof params !== 'object' || Array.isArray(params))
+					throw new Error('"params" must be a JSON object');
+				$id('rq_custom_method').value = name;
+				$id('rq_custom_params').value = Object.keys(params).length ? JSON.stringify(params, null, 2) : '';
+			}
+		}
+		if (!name)
+			throw new Error('Type the name of a method, like user.get');
+		if (!/^[a-z0-9_]+(\.[a-z0-9_]+)+$/.test(name))
+			throw new Error('"' + name + '" is not a method name. It looks like category.action, for example user.get');
+		var m = method_info(name);
+		if (!m.available)
+			throw new Error('The server does not have ' + name + '. The module may not be loaded, or UnrealIRCd is too old.');
+		if (m.blocked)
+			throw new Error(name + ' cannot be used here. ' + m.blocked);
+		if (!m.allowed)
+			throw new Error('Your panel account does not have the permission for ' + name + '.');
+		return [m, params];
+	}
+
 	var methods_loaded = false;
 	function load_methods() {
 		if (methods_loaded)
@@ -260,7 +332,10 @@
 			var sel = $id('rq_method'), groups = {};
 			var first = el('option', 'Choose a method');
 			first.value = '';
-			sel.replaceChildren(first);
+			var custom = el('option', 'Custom command (any method, JSON parameters)');
+			custom.value = CUSTOM;
+			sel.replaceChildren(first, custom);
+			fill($id('rq_method_list'), r.methods.map(function (m) { return m.name; }));
 			r.methods.forEach(function (m) {
 				methods[m.name] = m;
 				var g = m.name.split('.')[0];
@@ -282,13 +357,22 @@
 	}
 
 	function pick_method() {
-		var m = methods[$id('rq_method').value], box = $id('rq_params');
+		var is_custom = $id('rq_method').value === CUSTOM;
+		var m = is_custom ? null : methods[$id('rq_method').value], box = $id('rq_params');
+		$id('rq_custom').hidden = !is_custom;
+		$id('rq_extra_box').hidden = is_custom;
 		box.replaceChildren();
 		$id('rq_extra').value = '';
 		status($id('rq_call_status'), '');
 		$id('rq_result').replaceChildren();
 		$id('rq_result_copy').hidden = true;
-		$id('rq_run').disabled = !m || !m.available || !!m.blocked || !m.allowed;
+		$id('rq_run').disabled = is_custom ? false : (!m || !m.available || !!m.blocked || !m.allowed);
+		if (is_custom) {
+			show_history();
+			$id('rq_method_note').textContent = 'Commands that change something still ask for a confirmation, and need the permission in the panel.';
+			$id('rq_custom_method').focus();
+			return;
+		}
 		$id('rq_extra_box').open = !!m && !m.known;
 		var note = '';
 		if (m) {
@@ -357,6 +441,8 @@
 		$id('rq_run').disabled = true;
 		request({ action: 'call', method: method, params: JSON.stringify(params), confirm: confirmed ? '1' : '' }).then(function (r) {
 			last_call = r.result;
+			if ($id('rq_method').value === CUSTOM)
+				history_add(method, params);
 			var n = r.result && Array.isArray(r.result.list) ? ', ' + r.result.list.length + ' items' : '';
 			status($id('rq_call_status'), method + ': OK (' + r.msec + ' ms' + n + ')');
 			$id('rq_result_copy').hidden = false;
@@ -374,15 +460,24 @@
 	$id('rq_call_form').addEventListener('submit', function (e) {
 		e.preventDefault();
 		var m = methods[$id('rq_method').value], params;
-		if (!m || $id('rq_run').disabled)
+		var is_custom = $id('rq_method').value === CUSTOM;
+		if ((!m && !is_custom) || $id('rq_run').disabled)
 			return;
 		try {
-			params = get_params(m);
+			if (is_custom) {
+				var c = get_custom();
+				m = c[0];
+				params = c[1];
+			} else
+				params = get_params(m);
 		} catch (err) {
 			return status($id('rq_call_status'), err.message, true);
 		}
 		if (!m.write)
 			return call(m.name, params, false);
+		status($id('rq_call_status'), '');
+		$id('rq_result').replaceChildren();
+		$id('rq_result_copy').hidden = true;
 		pending = [m.name, params];
 		$id('rq_confirm_text').textContent = m.name + '\n' + JSON.stringify(params, null, 2);
 		$('#rq_confirm').modal('show');
@@ -394,6 +489,12 @@
 		pending = null;
 	});
 	$id('rq_method').addEventListener('change', pick_method);
+	$id('rq_custom_params').addEventListener('keydown', function (e) {
+		if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) {
+			e.preventDefault();
+			$id('rq_call_form').requestSubmit();
+		}
+	});
 	$('#rq_tab_call').on('shown.bs.tab', load_methods);
 	$id('rq_result_copy').addEventListener('click', function () { copy(JSON.stringify(last_call, null, 2), this); });
 

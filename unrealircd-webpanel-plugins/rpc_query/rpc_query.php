@@ -5,7 +5,7 @@ class rpc_query
 {
 	public $name = "RPC Query";
 	public $author = "Madrix";
-	public $version = "1.0";
+	public $version = "1.1";
 	public $description = "Search live data (security_group = known-users, channel.num_users > 10, ...) and call any JSON-RPC method of the server.";
 	public $email = "";
 

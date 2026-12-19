@@ -96,6 +96,23 @@ $rq_ver = (new rpc_query())->version ?? '1';
 		</div>
 		<div id="rq_method_note" class="rq-muted"></div>
 		<form id="rq_call_form">
+			<div id="rq_custom" hidden>
+				<div class="rq-param">
+					<label for="rq_custom_recent" class="rq-mono">recent</label>
+					<select id="rq_custom_recent" class="form-control rq-mono"><option value="">-</option></select>
+				</div>
+				<div class="rq-param">
+					<label for="rq_custom_method" class="rq-mono">method *</label>
+					<input type="text" id="rq_custom_method" class="form-control rq-mono" list="rq_method_list" placeholder="user.get" autocomplete="off" spellcheck="false">
+					<small>Any method of the server, even one this plugin does not know.</small>
+				</div>
+				<datalist id="rq_method_list"></datalist>
+				<div class="rq-param">
+					<label for="rq_custom_params" class="rq-mono">params</label>
+					<textarea id="rq_custom_params" class="form-control rq-mono" rows="6" spellcheck="false" placeholder='{"nick": "Bob", "object_detail_level": 4}'></textarea>
+					<small>A JSON object, or empty. You can also paste a whole request: {"method": "user.get", "params": {...}}</small>
+				</div>
+			</div>
 			<div id="rq_params"></div>
 			<details id="rq_extra_box">
 				<summary>More parameters, as JSON</summary>
