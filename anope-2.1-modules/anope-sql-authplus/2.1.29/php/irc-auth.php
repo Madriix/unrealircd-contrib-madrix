@@ -123,7 +123,7 @@ try {
     $st = $pdo->prepare(
         'SELECT username, email_addr, password, passWithMd5, irc, confirmed,
                 force_password_reset, selfie_verification_status
-           FROM compte
+           FROM accounts
           WHERE username = ?
           LIMIT 1'
     );
